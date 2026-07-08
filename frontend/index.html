@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Estoque</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUTH -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-panel">
+      <div class="auth-brand">
+        <span class="logo-icon">▣</span>
+        <div>
+          <h1>Sistema De Estoque</h1>
+          <p id="auth-subtitle">Entre com seu usuário para acessar o painel.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" type="button" onclick="mostrarAuth('login')">Login</button>
+        <button class="auth-tab" id="tab-cadastro" type="button" onclick="mostrarAuth('cadastro')">Cadastro</button>
+      </div>
+
+      <form class="auth-form active" id="form-login">
+        <div class="form-group">
+          <label for="login-usuario">Usuário</label>
+          <input type="text" id="login-usuario" placeholder="Digite o usuário" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" placeholder="Digite a senha" autocomplete="current-password" />
+        </div>
+        <button class="btn-primary auth-submit" type="submit">Entrar</button>
+      </form>
+
+      <form class="auth-form cadastro-form" id="form-cadastro">
+        <div class="auth-grid">
+          <div class="form-group">
+            <label for="cad-nome">Nome</label>
+            <input type="text" id="cad-nome" placeholder="Digite o seu Nome" autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label for="cad-cep">CEP</label>
+            <input type="text" id="cad-cep" placeholder="00000-000" autocomplete="postal-code" />
+          </div>
+          <div class="form-group">
+            <label for="cad-sobrenome">Sobrenome</label>
+            <input type="text" id="cad-sobrenome" placeholder="Digite o seu Sobrenome" autocomplete="family-name" />
+          </div>
+          <div class="form-group">
+            <label for="cad-endereco">Endereço</label>
+            <input type="text" id="cad-endereco" placeholder="Rua, avenida ou travessa" autocomplete="street-address" />
+          </div>
+          <div class="form-group">
+            <label for="cad-matricula">Matrícula</label>
+            <input type="text" id="cad-matricula" placeholder="Digite a sua Matrícula" />
+          </div>
+          <div class="form-group">
+            <label for="cad-cidade">Cidade</label>
+            <input type="text" id="cad-cidade" placeholder="Digite a cidade" autocomplete="address-level2" />
+          </div>
+          <div class="form-group">
+            <label for="cad-cpf">CPF</label>
+            <input type="text" id="cad-cpf" placeholder="Digite o seu CPF" />
+          </div>
+          <div class="form-group">
+            <label for="cad-bairro">Bairro</label>
+            <input type="text" id="cad-bairro" placeholder="Digite o bairro" />
+          </div>
+          <div class="form-group">
+            <label for="cad-sexo">Sexo</label>
+            <select id="cad-sexo">
+              <option value="">Selecione o Sexo</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Outro">Outro</option>
+              <option value="Prefiro não informar">Prefiro não informar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cad-estado">Estado</label>
+            <input type="text" id="cad-estado" placeholder="Digite o estado" autocomplete="address-level1" />
+          </div>
+          <div class="form-group">
+            <label for="cad-data-nascimento">Data de nascimento</label>
+            <input type="date" id="cad-data-nascimento" autocomplete="bday" />
+          </div>
+          <div class="form-group">
+            <label for="cad-numero">Número</label>
+            <input type="text" id="cad-numero" placeholder="Digite o número" />
+          </div>
+          <div class="form-group">
+            <label for="cad-email">E-mail</label>
+            <input type="email" id="cad-email" placeholder="xxxxxxxxxx@xxxx.xxx.xx" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="cad-complemento">Complemento</label>
+            <input type="text" id="cad-complemento" placeholder="Apartamento, bloco ou referência" />
+          </div>
+          <div class="form-group">
+            <label for="cad-telefone">Telefone</label>
+            <input type="text" id="cad-telefone" placeholder="(00) 0 0000-0000" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="cad-usuario">Usuário</label>
+            <input type="text" id="cad-usuario" placeholder="Digite o usuário" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="cad-senha">Senha</label>
+            <input type="password" id="cad-senha" placeholder="Digite a senha" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="cad-funcao">Função</label>
+            <input type="text" id="cad-funcao" placeholder="Digite a sua Função" />
+          </div>
+        </div>
+        <button class="btn-primary auth-submit" type="submit">Cadastrar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">▣</span>
+      <span class="logo-text">Sistema De Estoque</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#" class="nav-link active" data-page="dashboard"><span class="nav-icon">◈</span> Dashboard</a></li>
+      <li><a href="#" class="nav-link" data-page="produtos"><span class="nav-icon">◉</span> Produtos</a></li>
+      <li><a href="#" class="nav-link" data-page="movimentacoes"><span class="nav-icon">⇅</span> Movimentações</a></li>
+      <li><a href="#" class="nav-link" data-page="alertas"><span class="nav-icon">◆</span> Alertas</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span> Sistema online
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-actions">
+        <span class="topbar-user" id="topbar-user"></span>
+        <button class="btn-primary" id="btn-novo-produto" onclick="abrirModalProduto()">+ Produto</button>
+        <button class="btn-secondary" id="btn-nova-mov" onclick="abrirModalMovimentacao()">+ Movimentação</button>
+        <button class="btn-ghost" id="btn-sair" onclick="sair()">Sair</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page active" id="page-dashboard">
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card kpi-total">
+          <div class="kpi-label">Total de Produtos</div>
+          <div class="kpi-value" id="kpi-total">—</div>
+        </div>
+        <div class="kpi-card kpi-itens">
+          <div class="kpi-label">Itens em Estoque</div>
+          <div class="kpi-value" id="kpi-itens">—</div>
+        </div>
+        <div class="kpi-card kpi-alerta">
+          <div class="kpi-label">Estoque Baixo</div>
+          <div class="kpi-value" id="kpi-baixo">—</div>
+        </div>
+        <div class="kpi-card kpi-critico">
+          <div class="kpi-label">Nível Crítico</div>
+          <div class="kpi-value" id="kpi-critico">—</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Visão Geral do Estoque</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table" id="table-dashboard">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Produto</th>
+              <th>Prateleira</th>
+              <th>Qtd Atual</th>
+              <th>Qtd Mín.</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-dashboard"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRODUTOS PAGE -->
+    <section class="page" id="page-produtos">
+      <div class="section-header">
+        <h2>Cadastro de Produtos</h2>
+        <div class="search-bar">
+          <input type="text" id="search-produto" placeholder="Buscar produto..." oninput="filtrarProdutos()" />
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table" id="table-produtos">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Prateleira</th>
+              <th>Qtd</th>
+              <th>Preço</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-produtos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MOVIMENTAÇÕES PAGE -->
+    <section class="page" id="page-movimentacoes">
+      <div class="section-header">
+        <h2>Histórico de Movimentações</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Produto</th>
+              <th>Tipo</th>
+              <th>Qtd</th>
+              <th>Antes</th>
+              <th>Depois</th>
+              <th>Responsável</th>
+              <th>Obs.</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-movimentacoes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ALERTAS PAGE -->
+    <section class="page" id="page-alertas">
+      <div class="section-header">
+        <h2>Alertas de Reposição</h2>
+      </div>
+      <div class="alertas-wrapper" id="alertas-wrapper"></div>
+    </section>
+  </main>
+
+  <!-- MODAL PRODUTO -->
+  <div class="modal-overlay" id="modal-produto">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-produto-title">Novo Produto</h3>
+        <button class="modal-close" onclick="fecharModal('modal-produto')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="prod-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Código *</label>
+            <input type="text" id="prod-codigo" placeholder="Ex: PROD001" />
+          </div>
+          <div class="form-group">
+            <label>Unidade</label>
+            <input type="text" id="prod-unidade" placeholder="UN" value="UN" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nome *</label>
+          <input type="text" id="prod-nome" placeholder="Nome do produto" />
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <textarea id="prod-descricao" placeholder="Descrição opcional" rows="2"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="prod-categoria">
+              <option value="">Sem categoria</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Prateleira *</label>
+            <input type="text" id="prod-prateleira" placeholder="Ex: A-01" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Qtd Atual</label>
+            <input type="number" id="prod-qtd-atual" value="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Qtd Mínima</label>
+            <input type="number" id="prod-qtd-min" value="5" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Qtd Máxima</label>
+            <input type="number" id="prod-qtd-max" value="100" min="1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Preço Unitário (R$)</label>
+          <input type="number" id="prod-preco" value="0.00" min="0" step="0.01" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="fecharModal('modal-produto')">Cancelar</button>
+        <button class="btn-primary" onclick="salvarProduto()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MOVIMENTAÇÃO -->
+  <div class="modal-overlay" id="modal-movimentacao">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Registrar Movimentação</h3>
+        <button class="modal-close" onclick="fecharModal('modal-movimentacao')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Produto *</label>
+          <select id="mov-produto"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo *</label>
+            <select id="mov-tipo">
+              <option value="ENTRADA">Entrada</option>
+              <option value="SAIDA">Saída</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantidade *</label>
+            <input type="number" id="mov-quantidade" min="1" value="1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Responsável</label>
+          <input type="text" id="mov-responsavel" placeholder="Nome do responsável" />
+        </div>
+        <div class="form-group">
+          <label>Observação</label>
+          <textarea id="mov-observacao" rows="2" placeholder="Observação opcional"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="fecharModal('modal-movimentacao')">Cancelar</button>
+        <button class="btn-primary" onclick="salvarMovimentacao()">Registrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manual do Sistema de Estoque</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2933;
+      line-height: 1.45;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      color: #0f172a;
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-top: 16px;
+    }
+
+    h2 {
+      font-size: 18px;
+      border-bottom: 1px solid #d8dee9;
+      padding-bottom: 6px;
+      margin-top: 26px;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    ul, ol {
+      margin-top: 6px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 11px;
+      color: #0f766e;
+    }
+
+    pre {
+      background: #f3f6f8;
+      border: 1px solid #d8dee9;
+      border-radius: 6px;
+      padding: 10px 12px;
+      overflow: hidden;
+      white-space: pre-wrap;
+      margin: 8px 0 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #d8dee9;
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef2f6;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .cover {
+      min-height: 210mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      page-break-after: always;
+      border-left: 8px solid #1fa38a;
+      padding-left: 28px;
+    }
+
+    .subtitle {
+      color: #52606d;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e6f7f3;
+      color: #0f766e;
+      border: 1px solid #9ad8ca;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .note {
+      border-left: 4px solid #1fa38a;
+      background: #f0fbf8;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+    }
+
+    .warning {
+      border-left: 4px solid #c2410c;
+      background: #fff7ed;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <span class="badge">Manual do usuário</span>
+    <h1>Sistema de Estoque</h1>
+    <p class="subtitle">Como instalar, iniciar, acessar e usar o sistema com Docker.</p>
+    <p><strong>Acesso principal:</strong> <code>http://localhost:8080</code></p>
+    <p><strong>Banco de dados:</strong> MySQL em Docker</p>
+    <p><strong>Interface:</strong> Login, cadastro, dashboard, produtos, movimentações e alertas</p>
+  </section>
+
+  <h2>1. Visão geral</h2>
+  <p>
+    O Sistema de Estoque é uma aplicação web para controle de produtos, movimentações de entrada e saída,
+    alertas de reposição e acompanhamento de indicadores do estoque.
+  </p>
+  <p>
+    A aplicação roda em containers Docker. O usuário acessa o sistema pelo navegador, enquanto o backend
+    Spring Boot e o banco MySQL funcionam internamente no Docker.
+  </p>
+
+  <h2>2. Estrutura do projeto</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Caminho</th>
+        <th>Descrição</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>frontend/</code></td>
+        <td>Tela web do sistema, servida por Nginx.</td>
+      </tr>
+      <tr>
+        <td><code>backend/</code></td>
+        <td>API Spring Boot responsável pelas regras de negócio e acesso ao banco.</td>
+      </tr>
+      <tr>
+        <td><code>docker/init.sql</code></td>
+        <td>Script inicial do MySQL com criação de tabelas e dados iniciais.</td>
+      </tr>
+      <tr>
+        <td><code>docker-compose.windows.yml</code></td>
+        <td>Arquivo usado pelos scripts <code>.bat</code> para subir a aplicação.</td>
+      </tr>
+      <tr>
+        <td><code>iniciar.bat</code></td>
+        <td>Inicia o Docker, constrói as imagens e sobe o sistema.</td>
+      </tr>
+      <tr>
+        <td><code>parar.bat</code></td>
+        <td>Encerra os containers mantendo os dados do banco.</td>
+      </tr>
+      <tr>
+        <td><code>apagar-tudo.bat</code></td>
+        <td>Encerra containers e apaga volume do banco e imagens locais do projeto.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Requisitos</h2>
+  <ul>
+    <li>Windows com Docker Desktop instalado.</li>
+    <li>Docker Compose disponível.</li>
+    <li>Porta <code>8080</code> livre para abrir o sistema.</li>
+    <li>Porta <code>3307</code> livre para o MySQL, caso precise acessar o banco pelo computador.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Importante:</strong> não é necessário instalar Java, Maven, MySQL ou Nginx manualmente.
+    Tudo isso roda dentro dos containers Docker.
+  </div>
+
+  <h2>4. Como iniciar o sistema</h2>
+  <ol>
+    <li>Extraia o arquivo <code>.zip</code> do projeto em uma pasta do computador.</li>
+    <li>Abra a pasta extraída.</li>
+    <li>Dê dois cliques em <code>iniciar.bat</code>.</li>
+    <li>Aguarde o Docker construir e iniciar os containers.</li>
+    <li>O navegador deve abrir automaticamente em <code>http://localhost:8080</code>.</li>
+  </ol>
+
+  <p>Se quiser iniciar manualmente pelo terminal, use:</p>
+  <pre><code>docker compose -p projeto -f docker-compose.windows.yml up -d --build</code></pre>
+
+  <h2>5. Como acessar</h2>
+  <p>
+    O sistema deve ser acessado pelo endereço:
+  </p>
+  <pre><code>http://localhost:8080</code></pre>
+
+  <p>
+    A tela inicial possui duas abas:
+  </p>
+  <ul>
+    <li><strong>Login:</strong> usada para entrar com usuário e senha já cadastrados.</li>
+    <li><strong>Cadastro:</strong> usada para criar um novo usuário pelo próprio frontend.</li>
+  </ul>
+
+  <div class="warning">
+    <strong>Primeiro acesso:</strong> não existe usuário pré-cadastrado. No primeiro uso, entre na aba
+    <strong>Cadastro</strong>, preencha os campos e clique em <strong>Cadastrar</strong>. Depois do cadastro,
+    o sistema volta para a aba <strong>Login</strong> com os campos vazios. Digite usuário e senha manualmente
+    para entrar.
+  </div>
+
+  <h2>6. Cadastro de usuário</h2>
+  <p>
+    O cadastro salva as informações no banco MySQL. Ao finalizar, o sistema não entra automaticamente
+    no Dashboard e não preenche o campo de usuário. Ele retorna para a aba Login com os campos vazios.
+  </p>
+  <p>Os campos do cadastro são:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Campo</th>
+        <th>Uso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Nome</td><td>Primeiro nome do usuário.</td></tr>
+      <tr><td>Sobrenome</td><td>Sobrenome do usuário.</td></tr>
+      <tr><td>Matrícula</td><td>Identificação interna. Não pode repetir.</td></tr>
+      <tr><td>CPF</td><td>Documento do usuário. Não pode repetir.</td></tr>
+      <tr><td>Sexo</td><td>Informação selecionada no cadastro.</td></tr>
+      <tr><td>Data de nascimento</td><td>Data no formato do campo de calendário.</td></tr>
+      <tr><td>E-mail</td><td>E-mail válido. Não pode repetir.</td></tr>
+      <tr><td>Telefone</td><td>Telefone para contato.</td></tr>
+      <tr><td>Usuário</td><td>Nome usado no login. Não pode repetir.</td></tr>
+      <tr><td>Senha</td><td>Senha usada no login. É salva no banco como hash.</td></tr>
+      <tr><td>Função</td><td>Cargo ou função do usuário.</td></tr>
+      <tr><td>CEP, Endereço, Cidade, Bairro, Estado, Número e Complemento</td><td>Endereço completo.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Login</h2>
+  <ol>
+    <li>Acesse <code>http://localhost:8080</code>.</li>
+    <li>Na aba <strong>Login</strong>, digite manualmente o usuário e a senha cadastrados.</li>
+    <li>Clique em <strong>Entrar</strong>.</li>
+    <li>Depois do login, o sistema abre o Dashboard.</li>
+  </ol>
+
+  <h2>8. Dashboard</h2>
+  <p>
+    O Dashboard apresenta uma visão geral do estoque. Ele mostra:
+  </p>
+  <ul>
+    <li>Total de produtos cadastrados.</li>
+    <li>Total de itens em estoque.</li>
+    <li>Quantidade de produtos com estoque baixo.</li>
+    <li>Quantidade de produtos em nível crítico.</li>
+    <li>Tabela com código, produto, prateleira, quantidade atual, quantidade mínima e status.</li>
+  </ul>
+
+  <h2>9. Produtos</h2>
+  <p>
+    A tela de Produtos permite consultar, cadastrar, editar e inativar produtos.
+  </p>
+
+  <h3>9.1 Cadastrar produto</h3>
+  <ol>
+    <li>Clique em <strong>+ Produto</strong>.</li>
+    <li>Preencha os campos obrigatórios: código, nome e prateleira.</li>
+    <li>Informe quantidades, preço, unidade e categoria se necessário.</li>
+    <li>Clique em <strong>Salvar</strong>.</li>
+  </ol>
+
+  <h3>9.2 Editar produto</h3>
+  <ol>
+    <li>Entre na tela <strong>Produtos</strong>.</li>
+    <li>Clique no botão de edição do produto.</li>
+    <li>Altere os dados desejados.</li>
+    <li>Clique em <strong>Salvar</strong>.</li>
+  </ol>
+
+  <h3>9.3 Inativar produto</h3>
+  <ol>
+    <li>Entre na tela <strong>Produtos</strong>.</li>
+    <li>Clique no botão de inativação.</li>
+    <li>Confirme a ação.</li>
+  </ol>
+
+  <p>
+    Produtos inativados deixam de aparecer nas listagens principais.
+  </p>
+
+  <h2>10. Movimentações</h2>
+  <p>
+    A tela de Movimentações registra entradas e saídas de estoque.
+  </p>
+
+  <h3>10.1 Registrar entrada</h3>
+  <ol>
+    <li>Clique em <strong>+ Movimentação</strong>.</li>
+    <li>Selecione o produto.</li>
+    <li>Escolha o tipo <strong>Entrada</strong>.</li>
+    <li>Informe a quantidade.</li>
+    <li>Preencha responsável e observação, se necessário.</li>
+    <li>Clique em <strong>Registrar</strong>.</li>
+  </ol>
+
+  <h3>10.2 Registrar saída</h3>
+  <ol>
+    <li>Clique em <strong>+ Movimentação</strong>.</li>
+    <li>Selecione o produto.</li>
+    <li>Escolha o tipo <strong>Saída</strong>.</li>
+    <li>Informe a quantidade.</li>
+    <li>Clique em <strong>Registrar</strong>.</li>
+  </ol>
+
+  <div class="note">
+    O sistema guarda a quantidade anterior e a quantidade depois da movimentação, criando um histórico.
+  </div>
+
+  <h2>11. Alertas</h2>
+  <p>
+    A tela de Alertas lista produtos que precisam de reposição. Os alertas são calculados usando a quantidade
+    atual e a quantidade mínima cadastrada no produto.
+  </p>
+  <ul>
+    <li><strong>Estoque baixo:</strong> quantidade atual menor ou igual à quantidade mínima.</li>
+    <li><strong>Nível crítico:</strong> sem estoque ou abaixo de metade da quantidade mínima.</li>
+  </ul>
+
+  <h2>12. Como encerrar</h2>
+  <p>
+    Para encerrar sem apagar os dados, execute:
+  </p>
+  <pre><code>parar.bat</code></pre>
+
+  <p>Comando equivalente:</p>
+  <pre><code>docker compose -p projeto -f docker-compose.windows.yml down</code></pre>
+
+  <p>
+    Esse processo remove os containers, mas mantém o volume do MySQL. Ao iniciar novamente, os dados continuam.
+  </p>
+
+  <h2>13. Como zerar tudo</h2>
+  <p>
+    Para apagar containers, imagens locais do projeto e o volume do banco, execute:
+  </p>
+  <pre><code>apagar-tudo.bat</code></pre>
+
+  <p>Comando equivalente:</p>
+  <pre><code>docker compose -p projeto -f docker-compose.windows.yml down -v --rmi local --remove-orphans</code></pre>
+
+  <div class="warning">
+    Ao usar <code>apagar-tudo.bat</code>, os dados cadastrados no MySQL são apagados. Na próxima inicialização,
+    o banco será recriado a partir do arquivo <code>docker/init.sql</code>.
+  </div>
+
+  <h2>14. Portas e serviços</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Serviço</th>
+        <th>Container</th>
+        <th>Porta</th>
+        <th>Descrição</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Frontend</td>
+        <td><code>estoque-frontend</code></td>
+        <td><code>8080:80</code></td>
+        <td>Interface web e proxy para a API.</td>
+      </tr>
+      <tr>
+        <td>Backend</td>
+        <td><code>estoque-backend</code></td>
+        <td><code>8080</code> interno</td>
+        <td>API Spring Boot acessada pelo Nginx.</td>
+      </tr>
+      <tr>
+        <td>MySQL</td>
+        <td><code>estoque-mysql</code></td>
+        <td><code>3307:3306</code></td>
+        <td>Banco de dados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>15. Dados do banco</h2>
+  <table>
+    <tbody>
+      <tr><th>Banco</th><td><code>estoque_db</code></td></tr>
+      <tr><th>Usuário</th><td><code>estoque_user</code></td></tr>
+      <tr><th>Senha</th><td><code>estoque123</code></td></tr>
+      <tr><th>Porta no computador</th><td><code>3307</code></td></tr>
+      <tr><th>Container</th><td><code>estoque-mysql</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>16. Principais endpoints</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Endpoint</th>
+        <th>Uso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>POST /api/auth/cadastro</code></td><td>Cadastrar usuário.</td></tr>
+      <tr><td><code>POST /api/auth/login</code></td><td>Entrar no sistema.</td></tr>
+      <tr><td><code>GET /api/produtos</code></td><td>Listar produtos.</td></tr>
+      <tr><td><code>POST /api/produtos</code></td><td>Cadastrar produto.</td></tr>
+      <tr><td><code>PUT /api/produtos/{id}</code></td><td>Atualizar produto.</td></tr>
+      <tr><td><code>DELETE /api/produtos/{id}</code></td><td>Inativar produto.</td></tr>
+      <tr><td><code>GET /api/produtos/dashboard</code></td><td>Buscar indicadores do Dashboard.</td></tr>
+      <tr><td><code>GET /api/movimentacoes</code></td><td>Listar movimentações.</td></tr>
+      <tr><td><code>POST /api/movimentacoes</code></td><td>Registrar entrada ou saída.</td></tr>
+      <tr><td><code>GET /api/categorias</code></td><td>Listar categorias.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>17. Solução de problemas</h2>
+  <h3>17.1 O sistema não abre em localhost:8080</h3>
+  <ul>
+    <li>Confira se o Docker Desktop está aberto.</li>
+    <li>Veja se a porta <code>8080</code> está livre.</li>
+    <li>Execute novamente <code>iniciar.bat</code>.</li>
+  </ul>
+
+  <h3>17.2 Erro de porta ocupada</h3>
+  <p>
+    Algum programa já está usando a porta <code>8080</code>. Feche esse programa ou altere o mapeamento
+    do serviço <code>frontend</code> no Docker Compose.
+  </p>
+
+  <h3>17.3 Login não entra</h3>
+  <ul>
+    <li>Confirme se o usuário foi cadastrado pela aba <strong>Cadastro</strong>.</li>
+    <li>Verifique usuário e senha digitados.</li>
+    <li>Se quiser recomeçar do zero, use <code>apagar-tudo.bat</code> e depois <code>iniciar.bat</code>.</li>
+  </ul>
+
+  <h3>17.4 Ver logs</h3>
+  <pre><code>docker logs -f estoque-backend
+docker logs -f estoque-frontend
+docker logs -f estoque-mysql</code></pre>
+
+  <h2>18. Resumo rápido</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Arquivo ou comando</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Iniciar</td><td><code>iniciar.bat</code></td></tr>
+      <tr><td>Acessar</td><td><code>http://localhost:8080</code></td></tr>
+      <tr><td>Parar mantendo dados</td><td><code>parar.bat</code></td></tr>
+      <tr><td>Parar e apagar tudo</td><td><code>apagar-tudo.bat</code></td></tr>
+      <tr><td>Primeiro usuário</td><td>Criar pela aba <strong>Cadastro</strong></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
